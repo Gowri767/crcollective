@@ -2,6 +2,8 @@
 import { useRef, useState } from 'react';
 import Link from 'next/link';
 import PvMarkup from './PvMarkup';
+import ProductVideo from './ProductVideo';
+import type { ProductClip } from '@/data/videos';
 import type { Product } from '@/data/products';
 
 type G = { src: string; caption: string; key: string };
@@ -11,15 +13,18 @@ type G = { src: string; caption: string; key: string };
  * crossfade between views). Right: copy and variant picker. Choosing a variant shows that variant's
  * own official image (which includes CR Collective's dimension drawing); we do not restate any numbers.
  */
-export default function ProductHero({ p, hero, variants, gallery }: { p: Product; hero: string | null; variants: Record<string, string>; gallery: G[] }) {
+export default function ProductHero({ p, hero, variants, gallery, clip }: { p: Product; hero: string | null; clip?: ProductClip; variants: Record<string, string>; gallery: G[] }) {
   const [v, setV] = useState<string | null>(null);
   const [gi, setGi] = useState<number | null>(null);
   const stage = useRef<HTMLDivElement>(null);
   const views = [
+    ...(clip ? [{ k: 'video', src: clip.poster, label: 'Video' }] : []),
     ...(hero ? [{ k: 'hero', src: hero, label: 'Overview' }] : []),
     ...gallery.map((g, i) => ({ k: 'g' + i, src: g.src, label: g.caption })),
   ];
-  const activeSrc = v && variants[v] ? variants[v] : gi !== null && views[gi] ? views[gi].src : hero;
+  const cur = views[gi ?? 0];
+  const showVideo = !!clip && !v && cur?.k === 'video';
+  const activeSrc = v && variants[v] ? variants[v] : cur && cur.k !== 'video' ? cur.src : hero;
   const href = `/contact-us?product=${encodeURIComponent(p.slug)}${v ? `&variant=${encodeURIComponent(v)}` : ''}`;
   const tilt = (e: React.PointerEvent) => {
     const el = stage.current; if (!el || e.pointerType !== 'mouse') return;
@@ -32,11 +37,12 @@ export default function ProductHero({ p, hero, variants, gallery }: { p: Product
     <section className="wrap phero">
       <div>
         <div className="viewer stagey" ref={stage} onPointerMove={tilt} onPointerLeave={reset}>
-          {activeSrc ? (
+          {(activeSrc || clip) ? (
             <div className="vw-tilt">
+              {clip && <div className={`vw-vidwrap${showVideo ? ' on' : ''}`}><ProductVideo clip={clip} mode="auto" eager alt={`${p.name} child-resistant packaging by CR Collective, short video`} /></div>}
               {[hero, ...Object.values(variants), ...gallery.map((g) => g.src)].filter((s, i, a): s is string => !!s && a.indexOf(s) === i).map((s) => (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img key={s} src={s} className={`vw-img${s === activeSrc ? ' on' : ''}`} alt={s === activeSrc ? `${p.name}${v ? ` ${v}` : ''} child-resistant packaging by CR Collective` : ''} loading={s === hero ? 'eager' : 'lazy'} />
+                <img key={s} src={s} className={`vw-img${s === activeSrc && !showVideo ? ' on' : ''}`} alt={s === activeSrc && !showVideo ? `${p.name}${v ? ` ${v}` : ''} child-resistant packaging by CR Collective` : ''} loading={s === hero ? 'eager' : 'lazy'} />
               ))}
             </div>
           ) : <div className="pv-host"><PvMarkup product={p} auto /></div>}

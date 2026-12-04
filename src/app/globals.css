@@ -404,3 +404,26 @@ section.wrap.phead[style*="paddingBottom: 0"]{padding-top:clamp(110px,12vw,150px
 .hr-dots button{width:9px;height:9px;border-radius:99px;border:0;background:rgba(8,29,51,.22);cursor:pointer;padding:0;transition:width .3s var(--ease),background .3s}
 .hr-dots button.on{width:26px;background:linear-gradient(90deg,#2F6BFF,#7C5CFF)}
 @media(prefers-reduced-motion:reduce){.hr-slide,.hr-tilt{transition:none}.hr-slide img{animation:none}}
+
+/* ===== v5: product clips ===== */
+.pvid{display:block;width:100%;height:100%;object-fit:cover;background:#f1e4dc}
+.pv-clip{display:block;width:100%}
+.pv-clip .pvid{height:auto;aspect-ratio:4/5;max-height:300px;border-radius:22px;box-shadow:0 18px 30px -14px rgba(8,29,51,.35)}
+.card:hover .pv-swap,.card:hover .pv-clip{transform:none}
+.card:has(.pv-clip):hover .vis{transform:scale(1.03) rotate(0)}
+.hr-slide.vid{inset:0;transform:none}
+.hr-slide.vid video{width:100%;height:100%;object-fit:cover;background:#f1e4dc}
+.hr-slide.vid.on{transform:none}
+.hr-tilt:has(.vid.on){transform:none}
+.hero-stage:has(.hr-slide.vid.on) .hr-foot .hr-name{color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.45)}
+.hero-stage:has(.hr-slide.vid.on) .hr-dots button{background:rgba(255,255,255,.55)}
+.hero-stage:has(.hr-slide.vid.on) .hr-dots button.on{background:#fff}
+.vw-vidwrap{position:absolute;inset:0;opacity:0;transition:opacity .5s var(--ease);pointer-events:none}
+.vw-vidwrap.on{opacity:1;pointer-events:auto}
+.vw-vidwrap .pvid{border-radius:0}
+.viewer.stagey:hover .vw-vidwrap.on{transform:none}
+.hr{border-radius:inherit;overflow:hidden}
+.hr-slide.vid video{border-radius:0}
+.hr-tilt{transform-style:flat}
+.hr-slide.vid{clip-path:inset(0 round 44px)}
+.hero-stage{isolation:isolate}

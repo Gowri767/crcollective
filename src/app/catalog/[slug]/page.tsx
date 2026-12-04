@@ -5,6 +5,7 @@ import { products, bySlug, related, site } from '@/data/products';
 import { realImage } from '@/components/ProductVisual';
 import ProductHero from '@/components/ProductHero';
 import { media } from '@/data/media';
+import { videos } from '@/data/videos';
 import ProductCard from '@/components/ProductCard';
 import Crumbs from '@/components/Crumbs';
 import JsonLd from '@/components/JsonLd';
@@ -28,7 +29,7 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
       <section className="wrap phead" style={{ paddingBottom: 0 }}>
         <Crumbs items={[{ name: 'Home', href: '/' }, { name: 'Catalog', href: '/catalog' }, { name: p.name }]} />
       </section>
-      <ProductHero p={p} hero={img} variants={media[p.slug]?.variants ?? {}} gallery={media[p.slug]?.gallery ?? []} />
+      <ProductHero p={p} clip={videos[p.slug]} hero={img} variants={media[p.slug]?.variants ?? {}} gallery={media[p.slug]?.gallery ?? []} />
 
       {p.claims.length > 0 && (
         <section className="sec stone"><div className="wrap cols">

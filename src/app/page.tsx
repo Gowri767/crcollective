@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { products } from '@/data/products';
 import { realImage } from '@/components/ProductVisual';
+import { videos } from '@/data/videos';
 import ProductCard from '@/components/ProductCard';
 import ScrollStory from '@/components/ScrollStory';
 import Reveal from '@/components/Reveal';
@@ -19,9 +20,10 @@ export const metadata: Metadata = {
 
 const featured = ['tins', 'leaning-jars', 'bio-boxes'].map((s) => products.find((p) => p.slug === s)!);
 const pick = (slug: string) => products.find((p) => p.slug === slug)!;
-const heroItems = ['tins', 'leaning-jars', 'bio-boxes', 'aluminum-cans', 'topicals', 'vacusnap-caps']
-  .map((slug) => ({ slug, name: pick(slug).name, src: realImage(slug) }))
-  .filter((x): x is { slug: string; name: string; src: string } => !!x.src);
+const heroOrder = ['bio-boxes', 'aluminum-cans', 'ovals', 'vacusnap-caps', 'leaning-jars', 'topicals'];
+const heroItems = heroOrder
+  .map((slug) => ({ slug, name: pick(slug).name, src: realImage(slug) ?? videos[slug]?.poster ?? '', clip: videos[slug] }))
+  .filter((x) => !!x.src);
 const stackCards = [
   { title: 'Committed to safety', text: 'The most important feature of each package is its ability to pass the rigid safety standards put in place for each industry.', tone: 'white' as const },
   { title: 'Custom development', text: 'Specific material, size, shape, custom branding and labeling: tailored to your product.', tone: 'sky' as const },
