@@ -179,7 +179,7 @@ p{margin:0 0 1em}
 .form{display:grid;gap:18px}
 .form .row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 @media(max-width:640px){.form .row{grid-template-columns:1fr}}
-label{display:grid;gap:6px;font-weight:600;font-size:.92rem}
+label{display:grid;gap:6px;align-content:start;grid-auto-rows:min-content;font-weight:600;font-size:.92rem}
 input,select,textarea{font:400 1rem var(--f-body);padding:.9em 1em;border:1.5px solid #9aa0a6;border-radius:14px;background:#fff;color:var(--ink);min-height:48px;width:100%}
 textarea{min-height:150px;resize:vertical}
 input:focus,select:focus,textarea:focus{outline:3px solid var(--signal);outline-offset:1px;border-color:var(--signal)}
