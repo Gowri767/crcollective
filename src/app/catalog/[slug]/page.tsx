@@ -5,7 +5,8 @@ import { products, bySlug, related, site } from '@/data/products';
 import { realImage } from '@/components/ProductVisual';
 import ProductHero from '@/components/ProductHero';
 import { media } from '@/data/media';
-import { videos } from '@/data/videos';
+import { videos, externalVideos } from '@/data/videos';
+import YouTubeEmbed from '@/components/YouTubeEmbed';
 import ProductCard from '@/components/ProductCard';
 import Crumbs from '@/components/Crumbs';
 import JsonLd from '@/components/JsonLd';
@@ -24,12 +25,20 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
 export default function ProductPage({ params }: { params: { slug: string } }) {
   const p = bySlug(params.slug); if (!p) notFound();
   const img = realImage(p.slug);
+  const ext = externalVideos[p.slug];
   return (
     <>
       <section className="wrap phead" style={{ paddingBottom: 0 }}>
         <Crumbs items={[{ name: 'Home', href: '/' }, { name: 'Catalog', href: '/catalog' }, { name: p.name }]} />
       </section>
       <ProductHero p={p} clip={videos[p.slug]} hero={img} variants={media[p.slug]?.variants ?? {}} gallery={media[p.slug]?.gallery ?? []} />
+
+      {ext && (
+        <section className="sec white"><div className="wrap">
+          <Reveal><span className="eyebrow">{ext.eyebrow}</span><h2>{ext.heading}</h2></Reveal>
+          <Reveal i={1}><YouTubeEmbed id={ext.id} title={ext.title} /></Reveal>
+        </div></section>
+      )}
 
       {p.claims.length > 0 && (
         <section className="sec stone"><div className="wrap cols">
