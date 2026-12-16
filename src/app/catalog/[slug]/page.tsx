@@ -31,14 +31,13 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
       <section className="wrap phead" style={{ paddingBottom: 0 }}>
         <Crumbs items={[{ name: 'Home', href: '/' }, { name: 'Catalog', href: '/catalog' }, { name: p.name }]} />
       </section>
-      <ProductHero p={p} clip={videos[p.slug]} hero={img} variants={media[p.slug]?.variants ?? {}} gallery={media[p.slug]?.gallery ?? []} />
-
       {ext && (
-        <section className="sec white"><div className="wrap">
+        <section className="wrap" style={{ paddingTop: 16, paddingBottom: 'clamp(32px,5vw,64px)' }}><div>
           <Reveal><span className="eyebrow">{ext.eyebrow}</span><h2>{ext.heading}</h2></Reveal>
           <Reveal i={1}><YouTubeEmbed id={ext.id} title={ext.title} /></Reveal>
         </div></section>
       )}
+      <ProductHero p={p} clip={videos[p.slug]} hero={img} variants={media[p.slug]?.variants ?? {}} gallery={media[p.slug]?.gallery ?? []} />
 
       {p.claims.length > 0 && (
         <section className="sec stone"><div className="wrap cols">
